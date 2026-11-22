@@ -334,6 +334,15 @@ module.exports = defineConfig({
 });
 ```
 
+### Optimization
+
+If the project is already using one the following:
+- `@typescript-eslint/no-deprecated` lint rule
+- TypeScript ESLint `strictTypedChecked` preset
+- Angular `strictStandalone` compiler option
+
+Then some rules can be disabled, see the [optimization guide](./docs/OPTIMIZATION.md) for details.
+
 ## FAQ
 
 > Why not in Angular ESLint?
