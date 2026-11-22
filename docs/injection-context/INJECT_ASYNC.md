@@ -133,9 +133,6 @@ export const routes: Routes = [{
 }];
 ```
 
-> [!NOTE]
-> For some route options, injection context is only available from certain Angular versions, see the [known limitation documentation](./known-limitations/ROUTE_OPTIONS.md).
-
 - in explicit injection context
 ```typescript
 @Injectable({ providedIn: 'root' })

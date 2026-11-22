@@ -145,9 +145,6 @@ export const routes: Routes = [{
 }];
 ```
 
-> [!NOTE]
-> For some route options, injection context is only available from certain Angular versions, see the [known limitation documentation](./known-limitations/ROUTE_OPTIONS.md).
-
 - in some providers during app initialization:
   - `provideAppInitializer()`
 

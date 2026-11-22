@@ -322,7 +322,7 @@ Rules still being tested, _not_ enabled in presets.
 
 ## Angular versions
 
-The presets above target the latest Angular stable version (currently v22). Some rules may be unsuitable for previous versions and must be disabled. For Angular 20 & 21:
+The presets above target the latest Angular stable version (currently v22). Some rules may be unsuitable for previous versions and must be disabled. For Angular 21:
 
 ```javascript
 module.exports = defineConfig({
@@ -338,7 +338,7 @@ module.exports = defineConfig({
 
 If the project is already using one the following:
 - `@typescript-eslint/no-deprecated` lint rule
-- TypeScript ESLint `strictTypedChecked` preset
+- TypeScript ESLint `strictTypeChecked` preset
 - Angular `strictStandalone` compiler option
 
 Then some rules can be disabled, see the [optimization guide](./docs/OPTIMIZATION.md) for details.

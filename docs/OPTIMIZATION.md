@@ -32,13 +32,13 @@ module.exports = defineConfig({
     'eslint-plugin-angular-modern/no-httpclienttestingmodule': 'off',
     'eslint-plugin-angular-modern/no-platformbrowserdynamic': 'off',
     'eslint-plugin-angular-modern/no-routertestingmodule': 'off',
-    'eslint-plugin-angular-modern/no-animations-import': 'off', // Angular >= 20.2
-    'eslint-plugin-angular-modern/no-component-animations': 'off', // Angular >= 20.2
-    'eslint-plugin-angular-modern/no-platformbrowser-animations-import': 'off', // Angular >= 20.2
-    'eslint-plugin-angular-modern/no-browseranimationsmodule': 'off', // Angular >= 20.2
-    'eslint-plugin-angular-modern/no-noopanimationsmodule': 'off', // Angular >= 20.2
-    'eslint-plugin-angular-modern/no-withjsonpsupport': 'off', // Angular >= 22.1
-    'eslint-plugin-angular-modern/no-httpclientjsonpmodule': 'off', // Angular >= 22.1
+    'eslint-plugin-angular-modern/no-animations-import': 'off',
+    'eslint-plugin-angular-modern/no-component-animations': 'off',
+    'eslint-plugin-angular-modern/no-platformbrowser-animations-import': 'off',
+    'eslint-plugin-angular-modern/no-browseranimationsmodule': 'off',
+    'eslint-plugin-angular-modern/no-noopanimationsmodule': 'off',
+    'eslint-plugin-angular-modern/no-withjsonpsupport': 'off',
+    'eslint-plugin-angular-modern/no-httpclientjsonpmodule': 'off',
   },
 });
 ```
