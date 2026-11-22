@@ -2,7 +2,7 @@
 
 Some things may already be reported by other lint rules or compiler options. If so, some rules can be disabled for optimization.
 
-Note it is advanced optimization: the rules already have a minimal cost, so the performance gain may be negligeable.
+Note that this is an advanced optimization: the rules already have a minimal cost, so the performance gain may be negligible.
 
 ## Deprecated APIs
 
@@ -45,12 +45,12 @@ module.exports = defineConfig({
 
 ## Strict standalone
 
-If the project is already using the `strictStandalone` Angular compiler options, in `tsconfig.json`:
+If the project is already using the `strictStandalone` Angular compiler option, in `tsconfig.json`:
 
 ```json
 {
   "angularCompilerOptions": {
-    "strictStandalone": true,
+    "strictStandalone": true
   }
 }
 ```
