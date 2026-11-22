@@ -1,6 +1,6 @@
 # custom-function-in-injection-context
 
-Checks that a function is called inside an injection context, or that ax explicit injection context is provided as an argument, to avoid the `NG0203` runtime error.
+Checks that a function is called inside an injection context, or that an explicit injection context is provided as an argument, to avoid the `NG0203` runtime error.
 
 ## Documentation
 
@@ -171,14 +171,14 @@ export class MyService {
 }
 ```
 
-> [!NOTE]
-> The rule only detects `runInInjectionContext()`, `TestBed.runInInjectionContext()` or `EnvironmentInjector.runInContext()` in the current function, see the [known limitation documentation](./known-limitations/RUN_IN_INJECTION_CONTEXT.md).
+> [!TIP]
+> The rule only detects `runInInjectionContext()`, `TestBed.runInInjectionContext()` or `EnvironmentInjector.runInContext()` in the current function, see the [correct `runInInjectionContext()` usage guide](./known-limitations/RUN_IN_INJECTION_CONTEXT.md).
 
 - when asserted
 ```typescript
 function otherCustomOperator(destroyRef?: DestroyRef) {
   if (!destroyRef) {
-    assertInInjectionContext(customOperator);
+    assertInInjectionContext(otherCustomOperator);
   }
   myCustomOperator();
 }

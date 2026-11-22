@@ -1,38 +1,73 @@
-# runInInjectionContext() done before in the call stack
+# Using runInInjectionContext() correctly
 
-This known limitation is a false positive.
+These rules detect if `runInInjectionContext()`, `TestBed.runInInjectionContext()` or `EnvironmentInjector.runInContext()` is called. But it does so only in the current function. If it was done before in another function in the call stack, the injection context may still be available, but the lint analysis cannot detect that.
 
-These rules detect if `runInInjectionContext()`, `TestBed.runInInjectionContext()` or `EnvironmentInjector.runInContext()` is called. But it does so only in the current function. If it was done before in another function in the call stack, the injection may still be available, but the lint analysis cannot detect that.
+But it should not happen when things are done correctly. Take this example:
 
-While this is a limitation, it is acceptable because:
-- it is a rare and edge case, happening at framework-level or in low-level libraries, but very unlikely in applications
-- seems like a bad practice to rely on another function to manage `runInInjectionContext()`
-
-For example, it will be reported here:
 ```typescript
+import { inject, runInInjectionContext } from '@angular/core';
+
 function getUser() {
-  return inject(UserService).user;
+  return inject(UserService).user; // reported
 }
 
 runInInjectionContext(injector, () => getUser());
 ```
 
-If a function really needs to be called in an injection context, the recommended solution is to say so with Angular's `assertInInjectionContext()` at the start of the function. The lint rules will then consider the function is run in an injection context:
+But if a function needs to be called in an injection context, it should assert it with Angular's `assertInInjectionContext()`:
+
+```typescript
+import { assertInInjectionContext, inject, runInInjectionContext } from '@angular/core';
+
+function getUser() {
+  assertInInjectionContext(getUser);
+  return inject(UserService).user; // not reported
+}
+
+runInInjectionContext(injector, () => getUser());
+```
+
+But then if `getUser()` is actually used outside an injection context, there will be a runtime error:
+
 ```typescript
 import { assertInInjectionContext, inject } from '@angular/core';
 
 function getUser() {
   assertInInjectionContext(getUser);
-  return inject(UserService).user;
+  return inject(UserService).user; // not reported
 }
 
-runInInjectionContext(injector, () => getUser());
+getUser(); // runtime error
 ```
 
-Otherwise, these are lint rules like any other, so they can be disabled when necessary, for example:
-```typescript
-// eslint-disable-next-line eslint-plugin-angular-modern/inject-in-injection-context
-inject(MyService);
+This is exactly what the `custom-function-in-injection-context` rule is for:
+
+```javascript
+{
+  rules: {
+    'eslint-plugin-angular-modern/custom-function-in-injection-context': ['error', {
+      functions: [{
+        name: 'getUser',
+      }]
+    }]
+  }
+}
 ```
+
+Now everything is right:
+
+```typescript
+import { assertInInjectionContext, inject, runInInjectionContext } from '@angular/core';
+
+function getUser() {
+  assertInInjectionContext(getUser);
+  return inject(UserService).user; // not reported
+}
+
+getUser(); // reported
+runInInjectionContext(injector, () => getUser()); // OK
+```
+
+[Full documentation of the `custom-function-in-injection-context` rule](../CUSTOM_FUNCTION.md)
 
 [Back to README](../../../README.md)
