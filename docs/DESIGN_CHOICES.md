@@ -30,8 +30,6 @@ In the today state of development, where AI tools have a central place, **the li
 
 **A lint rule should only be as precise as the actual usage requires it**, instead of being as accurate as possible just to match a theorical precision.
 
-For example, banning `NgClass` is just done by detecting identifiers called `NgClass`, and that is all. In a theorical world, precision would require to check it is a `NgClass` coming from `@angular/common`. But in practice, this level of precision is useless, because it is very unlikely something else is called `NgClass`.
-
 For the same reason, [typed linting](https://typescript-eslint.io/getting-started/typed-linting) is avoided as much as possible.
 
 ## Lint fixers
