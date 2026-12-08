@@ -7,11 +7,8 @@ import * as noSubscribeInComponentConstructor from "./rules/experimental/no-subs
 import * as noHttpReportprogress from "./rules/fetch-http/no-http-reportprogress.js";
 import * as noHttpReportuploadprogress from "./rules/fetch-http/no-http-reportuploadprogress.js";
 import * as noHttpxhrbackend from "./rules/fetch-http/no-httpxhrbackend.js";
-import * as noWithxhr from "./rules/fetch-http/no-withxhr.js";
 import * as noWithjsonpsupport from "./rules/fetch-http/no-withjsonpsupport.js";
-import * as noComponentAnimations from "./rules/native-animations/no-component-animations.js";
-import * as noAnimationsImport from "./rules/native-animations/no-animations-import.js";
-import * as noPlatformbrowserAnimationsImport from "./rules/native-animations/no-platformbrowser-animations-import.js";
+import * as noWithxhr from "./rules/fetch-http/no-withxhr.js";
 import * as noCanactivateClass from "./rules/functional/no-canactivate-class.js";
 import * as noCanactivatechildClass from "./rules/functional/no-canactivatechild-class.js";
 import * as noCandeactivateClass from "./rules/functional/no-candeactivate-class.js";
@@ -38,6 +35,9 @@ import * as signalFormInInjectionContext from "./rules/injection-context/signal-
 import * as takeUntilDestroyedInInjectionContext from "./rules/injection-context/take-until-destroyed-in-injection-context.js";
 import * as toObservableInInjectionContext from "./rules/injection-context/to-observable-in-injection-context.js";
 import * as toSignalInInjectionContext from "./rules/injection-context/to-signal-in-injection-context.js";
+import * as noAnimationsImport from "./rules/native-animations/no-animations-import.js";
+import * as noComponentAnimations from "./rules/native-animations/no-component-animations.js";
+import * as noPlatformbrowserAnimationsImport from "./rules/native-animations/no-platformbrowser-animations-import.js";
 import * as noAsyncpipe from "./rules/signals/no-asyncpipe.js";
 import * as noAttributeDecorator from "./rules/signals/no-attribute-decorator.js";
 import * as noChangedetectorref from "./rules/signals/no-changedetectorref.js";
@@ -107,7 +107,9 @@ const plugin: ESLint.Plugin & {
     | "signals"
     | "fetchHttp"
     | "nativeAnimations"
-    | "recommended",
+    | "recommended"
+    | "disableNoDeprecatedDuplicates"
+    | "disableStrictStandaloneDuplicates",
     Linter.Config
   >;
 } = {
@@ -144,6 +146,12 @@ const plugin: ESLint.Plugin & {
     },
     get recommended() {
       return recommended;
+    },
+    get disableNoDeprecatedDuplicates() {
+      return disableNoDeprecatedDuplicates;
+    },
+    get disableStrictStandaloneDuplicates() {
+      return disableStrictStandaloneDuplicates;
     },
   },
   meta: { name, version },
@@ -433,6 +441,32 @@ const recommended: Linter.Config = {
     ...signals.rules,
     ...fetchHttp.rules,
     ...nativeAnimations.rules,
+  },
+};
+
+const disableNoDeprecatedDuplicates: Linter.Config = {
+  rules: {
+    [`${name}/${noCanloadClass.ruleName}`]: "off",
+    [`${name}/${noHttpclientmodule.ruleName}`]: "off",
+    [`${name}/${noHttpclientxsrfmodule.ruleName}`]: "off",
+    [`${name}/${noHttpclienttestingmodule.ruleName}`]: "off",
+    [`${name}/${noPlatformbrowserdynamic.ruleName}`]: "off",
+    [`${name}/${noRoutertestingmodule.ruleName}`]: "off",
+    [`${name}/${noAnimationsImport.ruleName}`]: "off",
+    [`${name}/${noComponentAnimations.ruleName}`]: "off",
+    [`${name}/${noPlatformbrowserAnimationsImport.ruleName}`]: "off",
+    [`${name}/${noBrowseranimationsmodule.ruleName}`]: "off",
+    [`${name}/${noNoopanimationsmodule.ruleName}`]: "off",
+    [`${name}/${noWithjsonpsupport.ruleName}`]: "off",
+    [`${name}/${noHttpclientjsonpmodule.ruleName}`]: "off",
+  },
+};
+
+const disableStrictStandaloneDuplicates: Linter.Config = {
+  rules: {
+    [`${name}/${noNgmoduleComponent.ruleName}`]: "off",
+    [`${name}/${noNgmoduleDirective.ruleName}`]: "off",
+    [`${name}/${noNgmodulePipe.ruleName}`]: "off",
   },
 };
 

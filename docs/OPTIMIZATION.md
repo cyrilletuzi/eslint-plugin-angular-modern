@@ -6,7 +6,9 @@ Note that this is an advanced optimization: the rules already have a minimal cos
 
 ## Deprecated APIs
 
-Some Angular APIs are explicitly marked as deprecated, and thus can already be reported by the `@typescript-eslint/no-deprecated` lint rule or the TypeScript ESLint `strictTypeChecked` preset which enables it by default (both require [typed linting](https://typescript-eslint.io/getting-started/typed-linting)). In that case:
+Some Angular APIs are explicitly marked as deprecated, and thus can already be reported by the `no-deprecated` lint rule (or the TypeScript ESLint `strictTypeChecked` preset which enables it by default). In that case, some rules can be disabled with the `disableNoDeprecatedDuplicates` preset:
+
+### ESLint
 
 ```javascript
 const { defineConfig } = require('eslint/config');
@@ -17,30 +19,35 @@ module.exports = defineConfig({
   files: ['**/*.ts'],
   languageOptions: {
     parserOptions: {
-      projectService: true, // ⬅️ required
+      projectService: true, // ⬅️ required, see https://typescript-eslint.io/getting-started/typed-linting/
     },
   },
   extends: [
     tseslint.configs.strictTypeChecked, // ⬅️ this preset enabled
     angularModern.configs.recommended,
+    angularModern.configs.disableNoDeprecatedDuplicates, // ⬅️ AFTER other presets
   ],
   rules: {
     '@typescript-eslint/no-deprecated': 'error', // ⬅️ or this rule enabled
-    'eslint-plugin-angular-modern/no-canload-class': 'off',
-    'eslint-plugin-angular-modern/no-httpclientmodule': 'off',
-    'eslint-plugin-angular-modern/no-httpclientxsrfmodule': 'off',
-    'eslint-plugin-angular-modern/no-httpclienttestingmodule': 'off',
-    'eslint-plugin-angular-modern/no-platformbrowserdynamic': 'off',
-    'eslint-plugin-angular-modern/no-routertestingmodule': 'off',
-    'eslint-plugin-angular-modern/no-animations-import': 'off',
-    'eslint-plugin-angular-modern/no-component-animations': 'off',
-    'eslint-plugin-angular-modern/no-platformbrowser-animations-import': 'off',
-    'eslint-plugin-angular-modern/no-browseranimationsmodule': 'off',
-    'eslint-plugin-angular-modern/no-noopanimationsmodule': 'off',
-    'eslint-plugin-angular-modern/no-withjsonpsupport': 'off',
-    'eslint-plugin-angular-modern/no-httpclientjsonpmodule': 'off',
   },
 });
+```
+
+### Oxlint
+
+```jsonc
+{
+  "options": {
+    "typeAware": true // ⬅️ required, see https://oxc.rs/docs/guide/usage/linter/type-aware
+  },
+  "extends": [
+    "./node_modules/eslint-plugin-angular-modern/oxlint/recommended.json",
+    "./node_modules/eslint-plugin-angular-modern/oxlint/disableNoDeprecatedDuplicates.json" // ⬅️ AFTER other presets
+  ],
+  "rules": {
+    "typescript/no-deprecated": "error" // ⬅️ this rule enabled
+  }
+}
 ```
 
 ## Strict standalone
@@ -55,7 +62,9 @@ If the project is already using the `strictStandalone` Angular compiler option, 
 }
 ```
 
-Then some rules can be disabled:
+Then some rules can be disabled with the `disableStrictStandaloneDuplicates` preset:
+
+### ESLint
 
 ```javascript
 const { defineConfig } = require('eslint/config');
@@ -65,13 +74,20 @@ module.exports = defineConfig({
   files: ['**/*.ts'],
   extends: [
     angularModern.configs.recommended,
+    angularModern.configs.disableStrictStandaloneDuplicates, // ⬅️ AFTER other presets
   ],
-  rules: {
-    'eslint-plugin-angular-modern/no-ngmodule-component': 'off',
-    'eslint-plugin-angular-modern/no-ngmodule-directive': 'off',
-    'eslint-plugin-angular-modern/no-ngmodule-pipe': 'off',
-  },
 });
+```
+
+### Oxlint
+
+```jsonc
+{
+  "extends": [
+    "./node_modules/eslint-plugin-angular-modern/oxlint/recommended.json",
+    "./node_modules/eslint-plugin-angular-modern/oxlint/disableStrictStandaloneDuplicates.json" // ⬅️ AFTER other presets
+  ]
+}
 ```
 
 [Back to README](../README.md)
