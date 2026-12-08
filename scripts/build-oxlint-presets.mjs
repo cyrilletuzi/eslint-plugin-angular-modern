@@ -9,10 +9,10 @@ const outputPath = join(import.meta.dirname, "..", "dist", "oxlint");
 mkdirSync(outputPath, { recursive: true });
 
 for (const [presetName, config] of Object.entries(plugin.configs)) {
-  const preset = {
-    jsPlugins: [plugin.meta.name],
-    rules: config.rules,
-  };
+  // Presets which only disable rules are used after another preset which already loads the plugin
+  const preset = presetName.startsWith("disable")
+    ? { rules: config.rules }
+    : { jsPlugins: [plugin.meta.name], rules: config.rules };
 
   writeFileSync(join(outputPath, `${presetName}.json`), `${JSON.stringify(preset, null, 2)}\n`);
 }

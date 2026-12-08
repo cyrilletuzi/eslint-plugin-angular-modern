@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.14.0 (2026-12-08)
+
+New presets to disable rules which are already covered by other tools (see the [optimization guide](https://github.com/cyrilletuzi/eslint-plugin-angular-modern/blob/main/docs/OPTIMIZATION.md)), for both ESLint and Oxlint:
+- `disableNoDeprecatedDuplicates`: when the `no-deprecated` lint rule is already enabled
+- `disableStrictStandaloneDuplicates`: when the `strictStandalone` Angular compiler option is already enabled
+
 ## 1.13.0 (2026-11-21)
 
 Injection context rules:
