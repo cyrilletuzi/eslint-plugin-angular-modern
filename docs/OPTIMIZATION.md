@@ -90,4 +90,8 @@ module.exports = defineConfig({
 }
 ```
 
+## Angular ESLint
+
+If the project is also using `angular-eslint`, some of its rules are redundant with this plugin and can be disabled, see the [Angular ESLint guide](./ANGULAR_ESLINT.md) for details.
+
 [Back to README](../README.md)

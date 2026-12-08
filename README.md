@@ -340,6 +340,7 @@ If the project is already using one the following:
 - `@typescript-eslint/no-deprecated` lint rule
 - TypeScript ESLint `strictTypeChecked` preset
 - Angular `strictStandalone` compiler option
+- `angular-eslint`
 
 Then some rules can be disabled, see the [optimization guide](./docs/OPTIMIZATION.md) for details.
 

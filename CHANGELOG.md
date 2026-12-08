@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0 (2026-12-08)
+
+New presets to disable `angular-eslint` rules which are redundant with the `recommended` preset (see the [Angular ESLint guide](https://github.com/cyrilletuzi/eslint-plugin-angular-modern/blob/main/docs/ANGULAR_ESLINT.md)), for ESLint only:
+- `disableAngularEslintTsDuplicates`: for TypeScript files
+- `disableAngularEslintTemplateDuplicates`: for HTML templates
+
 ## 1.14.0 (2026-12-08)
 
 New presets to disable rules which are already covered by other tools (see the [optimization guide](https://github.com/cyrilletuzi/eslint-plugin-angular-modern/blob/main/docs/OPTIMIZATION.md)), for both ESLint and Oxlint:

@@ -4,6 +4,35 @@ This lint package does not require `angular-eslint`, it only depends on TypeScri
 
 `angular-eslint` and `eslint-plugin-angular-modern` can be used together in a project, but some rules may be redundant. For better performance and avoid duplicate reports, specific rules can be disabled.
 
+## With the `recommended` preset
+
+If the project is using the `recommended` preset of this plugin, the redundant `angular-eslint` rules can be disabled with the `disableAngularEslintTsDuplicates` and `disableAngularEslintTemplateDuplicates` presets:
+
+```javascript
+const { defineConfig } = require('eslint/config');
+const angularEslint = require('angular-eslint');
+const angularModern = require('eslint-plugin-angular-modern');
+
+module.exports = defineConfig({
+  files: ['**/*.ts'],
+  extends: [
+    angularEslint.configs.tsRecommended,
+    angularModern.configs.recommended,
+    angularModern.configs.disableAngularEslintTsDuplicates, // ⬅️ AFTER other presets
+  ],
+}, {
+  files: ['**/*.html'],
+  extends: [
+    angularEslint.configs.templateRecommended,
+    angularModern.configs.disableAngularEslintTemplateDuplicates, // ⬅️ AFTER other presets
+  ],
+});
+```
+
+## With feature presets
+
+If the project is only using some feature presets of this plugin, the redundant `angular-eslint` rules must be disabled manually, according to the presets used.
+
 If the project is just using `angular-eslint` recommended preset:
 
 ```javascript
@@ -73,6 +102,6 @@ If the project is using other `angular-eslint` rules, the whole list:
 ```
 
 > [!NOTE]
-> List up to date with Angular ESLint v22.7. If a previous version is used, some rules may not exist yet and thus should be removed from the configuration.
+> List up to date with Angular ESLint v22.8.
 
 [Back to README](../README.md)
