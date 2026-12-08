@@ -9,6 +9,11 @@ const outputPath = join(import.meta.dirname, "..", "dist", "oxlint");
 mkdirSync(outputPath, { recursive: true });
 
 for (const [presetName, config] of Object.entries(plugin.configs)) {
+  // No Oxlint version of Angular ESLint
+  if (presetName.startsWith("disableAngularEslint")) {
+    continue;
+  }
+
   // Presets which only disable rules are used after another preset which already loads the plugin
   const preset = presetName.startsWith("disable")
     ? { rules: config.rules }

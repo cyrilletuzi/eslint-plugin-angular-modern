@@ -109,7 +109,9 @@ const plugin: ESLint.Plugin & {
     | "nativeAnimations"
     | "recommended"
     | "disableNoDeprecatedDuplicates"
-    | "disableStrictStandaloneDuplicates",
+    | "disableStrictStandaloneDuplicates"
+    | "disableAngularEslintTsDuplicates"
+    | "disableAngularEslintTemplateDuplicates",
     Linter.Config
   >;
 } = {
@@ -152,6 +154,12 @@ const plugin: ESLint.Plugin & {
     },
     get disableStrictStandaloneDuplicates() {
       return disableStrictStandaloneDuplicates;
+    },
+    get disableAngularEslintTsDuplicates() {
+      return disableAngularEslintTsDuplicates;
+    },
+    get disableAngularEslintTemplateDuplicates() {
+      return disableAngularEslintTemplateDuplicates;
     },
   },
   meta: { name, version },
@@ -467,6 +475,47 @@ const disableStrictStandaloneDuplicates: Linter.Config = {
     [`${name}/${noNgmoduleComponent.ruleName}`]: "off",
     [`${name}/${noNgmoduleDirective.ruleName}`]: "off",
     [`${name}/${noNgmodulePipe.ruleName}`]: "off",
+  },
+};
+
+// Angular ESLint rules duplicating the `recommended` preset
+// (rules missing in older versions of Angular ESLint are fine, as ESLint does not check rules which are off)
+const disableAngularEslintTsDuplicates: Linter.Config = {
+  rules: {
+    // `signals` preset
+    "@angular-eslint/contextual-decorator": "off",
+    "@angular-eslint/contextual-lifecycle": "off",
+    "@angular-eslint/no-async-lifecycle-method": "off",
+    "@angular-eslint/no-attribute-decorator": "off",
+    "@angular-eslint/no-empty-lifecycle-method": "off",
+    "@angular-eslint/no-lifecycle-call": "off",
+    "@angular-eslint/prefer-on-push-component-change-detection": "off",
+    "@angular-eslint/prefer-output-emitter-ref": "off",
+    "@angular-eslint/prefer-signals": "off",
+    "@angular-eslint/require-lifecycle-on-prototype": "off",
+    "@angular-eslint/sort-lifecycle-methods": "off",
+    "@angular-eslint/use-lifecycle-interface": "off",
+    // `dependencyInjection` preset
+    "@angular-eslint/prefer-service-decorator": "off",
+    "@angular-eslint/prefer-inject": "off",
+    "@angular-eslint/use-injectable-provided-in": "off",
+    // `standalone` preset
+    "@angular-eslint/prefer-standalone": "off",
+    // `injectionContext` preset
+    "@angular-eslint/no-implicit-take-until-destroyed": "off",
+    // `hostBindings` preset
+    "@angular-eslint/prefer-host-metadata-property": "off",
+  },
+};
+
+const disableAngularEslintTemplateDuplicates: Linter.Config = {
+  rules: {
+    // `signals` preset
+    "@angular-eslint/template/no-negated-async": "off",
+    "@angular-eslint/template/prefer-let-for-async-pipe": "off",
+    // `stylingBindings` preset
+    "@angular-eslint/template/prefer-class-binding": "off",
+    "@angular-eslint/template/prefer-style-binding": "off",
   },
 };
 

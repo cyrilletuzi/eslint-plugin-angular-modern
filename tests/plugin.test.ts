@@ -9,6 +9,10 @@ const rulesDirectory = join(process.cwd(), "src/rules");
 const docsBaseUrl = "https://github.com/cyrilletuzi/eslint-plugin-angular-modern/blob/main/";
 const pluginName: string = plugin.meta?.name ?? "";
 const presets = plugin.configs as Record<string, Linter.Config>;
+// Presets disabling Angular ESLint rules, instead of rules of this plugin
+const isAngularEslintPreset = (presetName: string): boolean => presetName.startsWith("disableAngularEslint");
+const ownPresets = Object.entries(presets).filter(([presetName]) => !isAngularEslintPreset(presetName));
+const angularEslintPresets = Object.entries(presets).filter(([presetName]) => isAngularEslintPreset(presetName));
 
 const ruleFiles: readonly string[] = readdirSync(rulesDirectory, { recursive: true, encoding: "utf8" })
   .filter((file) => file.endsWith(".ts"));
@@ -36,7 +40,7 @@ describe("plugin", () => {
   });
 });
 
-describe.each(Object.entries(presets))("preset %s", (_presetName, preset) => {
+describe.each(ownPresets)("preset %s", (_presetName, preset) => {
 
   it("only enables existing rules", () => {
     const presetRules = Object.keys(preset.rules ?? {});
@@ -46,6 +50,21 @@ describe.each(Object.entries(presets))("preset %s", (_presetName, preset) => {
       expect(plugin.rules).toHaveProperty([rule.slice(pluginName.length + 1)]);
     }
   });
+});
+
+describe.each(angularEslintPresets)("preset %s", (_presetName, preset) => {
+
+  it("only disables Angular ESLint rules", () => {
+    const presetRules = Object.entries(preset.rules ?? {});
+    expect(presetRules.length).toBeGreaterThan(0);
+    for (const [rule, severity] of presetRules) {
+      expect(rule.startsWith("@angular-eslint/")).toBe(true);
+      expect(severity).toBe("off");
+    }
+  });
+});
+
+describe.each(Object.entries(presets))("preset %s", (_presetName, preset) => {
 
   it("can be used to lint", () => {
     const messages = new Linter().verify(`@NgModule() class A {}`, [
@@ -59,7 +78,7 @@ describe.each(Object.entries(presets))("preset %s", (_presetName, preset) => {
 describe("recommended preset", () => {
   it("includes all other presets", () => {
     const recommendedRules = Object.keys(presets["recommended"]?.rules ?? {});
-    for (const [presetName, preset] of Object.entries(presets)) {
+    for (const [presetName, preset] of ownPresets) {
       if (presetName !== "recommended") {
         expect(recommendedRules, presetName).toEqual(expect.arrayContaining(Object.keys(preset.rules ?? {})));
       }
