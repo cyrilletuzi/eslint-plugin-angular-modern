@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2026-12-29)
 
 **Breaking changes:**
 - the package is now in ESM format. No configuration change is required: both `import` and `require()` still work, but `require()` in a CommonJS ESLint configuration now needs Node.js ^20.19, ^22.12 or >= 24 (already required by Angular >= 20)
