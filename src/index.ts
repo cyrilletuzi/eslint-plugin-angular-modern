@@ -519,5 +519,10 @@ const disableAngularEslintTemplateDuplicates: Linter.Config = {
 };
 
 export default plugin;
+// Only for types: outside of `node20` and `nodenext` modules, TypeScript ignores the "module.exports" export below,
+// so `require().configs` in a CommonJS ESLint config would be reported as non-existing
+export const configs: typeof plugin.configs = plugin.configs;
+export const meta: ESLint.Plugin["meta"] = plugin.meta;
+export const rules: ESLint.Plugin["rules"] = plugin.rules;
 // Makes `require()` return the plugin directly, for CommonJS ESLint configs
 export { plugin as "module.exports" };
