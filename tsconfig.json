@@ -23,7 +23,7 @@
     "exactOptionalPropertyTypes": true,
     "isolatedModules": true,
     // "verbatimModuleSyntax": true,
-    // "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true
   },
   "include": [
     "src"

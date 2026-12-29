@@ -519,4 +519,5 @@ const disableAngularEslintTemplateDuplicates: Linter.Config = {
   },
 };
 
+// @ts-expect-error Required for the CommonJS output
 export = plugin;
