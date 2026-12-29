@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-angular-modern",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "ESLint rules for modern and safe Angular. Compatible with Oxlint.",
   "keywords": [
     "angular",
