@@ -1,4 +1,5 @@
 import type { ESLint, Linter } from "eslint";
+import packageJson from "./package.json" with { type: "json" };
 import * as noConstructorInjection from "./rules/dependency-injection/no-constructor-injection.js";
 import * as noInjectDecorator from "./rules/dependency-injection/no-inject-decorator.js";
 import * as noInjectableDecorator from "./rules/dependency-injection/no-injectable-decorator.js";
@@ -91,9 +92,7 @@ import * as noProvidezonechangedetection from "./rules/zoneless/no-providezonech
 import * as noZonejsImport from "./rules/zoneless/no-zonejs-import.js";
 import * as noZonejsTestingFunctions from "./rules/zoneless/no-zonejs-testing-functions.js";
 
-const { name, version } =
-  // importing here would bypass the tsconfig `"rootDir": "src"`
-  require("./package.json") as typeof import("./package.json");
+const { name, version } = packageJson;
 
 const plugin: ESLint.Plugin & {
   configs: Record<
@@ -519,5 +518,6 @@ const disableAngularEslintTemplateDuplicates: Linter.Config = {
   },
 };
 
-// @ts-expect-error Required for the CommonJS output
-export = plugin;
+export default plugin;
+// Makes `require()` return the plugin directly, for CommonJS ESLint configs
+export { plugin as "module.exports" };

@@ -1,7 +1,7 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { addAngularClassDecoratorImport, angularClassDecoratorImportSelector, type AngularClassDecoratorImports } from "../../utils/angular-class-decorator";
-import { isInAngularComponentConstructor } from "../../utils/in-constructor";
+import { addAngularClassDecoratorImport, angularClassDecoratorImportSelector, type AngularClassDecoratorImports } from "../../utils/angular-class-decorator.js";
+import { isInAngularComponentConstructor } from "../../utils/in-constructor.js";
 
 export const ruleName = "no-subscribe-in-component-constructor";
 const messageId = "noSubscribeInComponentConstructor";

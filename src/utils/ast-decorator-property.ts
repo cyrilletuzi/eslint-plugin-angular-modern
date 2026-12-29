@@ -1,5 +1,5 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getKeyName } from "./ast-property-key";
+import { getKeyName } from "./ast-property-key.js";
 
 /**
  * Get the options object of a decorator: `@Component({})`

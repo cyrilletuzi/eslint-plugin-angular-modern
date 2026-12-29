@@ -21,7 +21,7 @@
   },
   "license": "MIT",
   "author": "Cyrille Tuzi",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "exports": {
     ".": {
@@ -29,8 +29,11 @@
       "default": "./index.js"
     }
   },
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
   "peerDependencies": {
-    "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
+    "eslint": "^9.0.0 || ^10.0.0",
     "oxlint": "^1.43.0"
   },
   "peerDependenciesMeta": {

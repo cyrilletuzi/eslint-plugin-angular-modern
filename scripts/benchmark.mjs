@@ -15,7 +15,7 @@ if (!beforePath || !afterPath) {
   process.exit(2);
 }
 
-/* Builds are CommonJS and their paths are only known at runtime: `module.exports` is the default export */
+/* Paths are only known at runtime. The default export is the plugin */
 const { default: before } = await import(pathToFileURL(resolve(beforePath, "index.js")).href);
 const { default: after } = await import(pathToFileURL(resolve(afterPath, "index.js")).href);
 

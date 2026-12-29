@@ -22,7 +22,10 @@ Another [blog post](https://dev.to/cyrilletuzi/angular-injection-context-lint-ru
 
 ## Requirements
 
-- `eslint` >= v8.57 (with the new flat configuration and the TypeScript parser configured)
+- `eslint` >= v9, with:
+  - the flat configuration (which is the default)
+  - the TypeScript parser configured (which should already be the case in an Angular project)
+  - Node.js ^20.19, ^22.12 or >= 24 (which is already required by Angular >= 20)
 - or `oxlint` >= 1.43
 
 > [!IMPORTANT]

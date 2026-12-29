@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
-import { mayHaveKeyName } from "./ast-property-key";
+import { mayHaveKeyName } from "./ast-property-key.js";
 
 type RuleContext = Parameters<RuleDefinition["create"]>[0];
 

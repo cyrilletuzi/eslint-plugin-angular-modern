@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 (unreleased)
+
+**Breaking changes:**
+- the package is now in ESM format. No configuration change is required: both `import` and `require()` still work, but `require()` in a CommonJS ESLint configuration now needs Node.js ^20.19, ^22.12 or >= 24 (already required by Angular >= 20)
+- ESLint 8 is no longer supported, the minimum version is now ESLint 9
+
 ## 1.15.0 (2026-12-08)
 
 New presets to disable `angular-eslint` rules which are redundant with the `recommended` preset (see the [Angular ESLint guide](https://github.com/cyrilletuzi/eslint-plugin-angular-modern/blob/main/docs/ANGULAR_ESLINT.md)), for ESLint only:

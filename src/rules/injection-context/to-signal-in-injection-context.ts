@@ -1,9 +1,9 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedFunctionCalls } from "../../utils/angular-import";
-import { isInInjectionContext } from "../../utils/angular-injection-context";
-import { getObjectArgument, isCalledWithProperty } from "../../utils/ast-call-argument";
-import { getKeyName } from "../../utils/ast-property-key";
+import { getImportedFunctionCalls } from "../../utils/angular-import.js";
+import { isInInjectionContext } from "../../utils/angular-injection-context.js";
+import { getObjectArgument, isCalledWithProperty } from "../../utils/ast-call-argument.js";
+import { getKeyName } from "../../utils/ast-property-key.js";
 
 export const ruleName = "to-signal-in-injection-context";
 const messageId = "toSignalInInjectionContext";

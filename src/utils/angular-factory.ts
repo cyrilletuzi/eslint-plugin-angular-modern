@@ -1,6 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getKeyName, hasUnknownKey, mayHaveKeyName } from "./ast-property-key";
-import type { FunctionNode } from "./ast-traversal";
+import { getKeyName, hasUnknownKey, mayHaveKeyName } from "./ast-property-key.js";
+import type { FunctionNode } from "./ast-traversal.js";
 
 /**
  * Checks if an object is the options of a decorator: `@Injectable({})`.

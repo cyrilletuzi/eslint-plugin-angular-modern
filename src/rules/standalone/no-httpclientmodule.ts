@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedReferences } from "../../utils/angular-import";
+import { getImportedReferences } from "../../utils/angular-import.js";
 
 export const ruleName = "no-httpclientmodule";
 const messageId = "noHttpclientmodule";

@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedDecorators } from "../../utils/angular-import";
+import { getImportedDecorators } from "../../utils/angular-import.js";
 
 export const ruleName = "no-hostlistener-decorator";
 const messageId = "noHostlistenerDecorator";

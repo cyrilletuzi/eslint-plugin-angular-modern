@@ -1,6 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { findAngularClassDecorator } from "./angular-class-decorator";
-import type { FunctionNode } from "./ast-traversal";
+import { findAngularClassDecorator } from "./angular-class-decorator.js";
+import type { FunctionNode } from "./ast-traversal.js";
 
 function isAngularOrAbstractClass(classNode: TSESTree.Node): boolean {
   return classNode.type === "ClassDeclaration" &&
