@@ -4,6 +4,7 @@ import { basename, join } from "node:path";
 import { parser } from "typescript-eslint";
 import { describe, expect, it } from "vitest";
 import plugin from "../src/index.js";
+import * as namedExports from "../src/index.js";
 
 const rulesDirectory = join(process.cwd(), "src/rules");
 const docsBaseUrl = "https://github.com/cyrilletuzi/eslint-plugin-angular-modern/blob/main/";
@@ -18,6 +19,12 @@ const ruleFiles: readonly string[] = readdirSync(rulesDirectory, { recursive: tr
   .filter((file) => file.endsWith(".ts"));
 
 describe("plugin", () => {
+  it("exposes the plugin properties as named exports, for the types of CommonJS configurations", () => {
+    expect(namedExports.configs).toBe(plugin.configs);
+    expect(namedExports.meta).toBe(plugin.meta);
+    expect(namedExports.rules).toBe(plugin.rules);
+  });
+
   it("has a name", () => {
     expect(pluginName).toBe("eslint-plugin-angular-modern");
   });

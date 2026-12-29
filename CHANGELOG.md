@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 (2026-12-29)
+
+Fix a type error in CommonJS ESLint configurations with `@ts-check`: "Property `configs` does not exist".
+
 ## 2.0.0 (2026-12-29)
 
 **Breaking changes:**
