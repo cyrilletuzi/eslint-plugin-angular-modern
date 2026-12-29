@@ -102,6 +102,6 @@ If the project is using other `angular-eslint` rules, the whole list:
 ```
 
 > [!NOTE]
-> List up to date with Angular ESLint v22.8.
+> List up to date with Angular ESLint v22.9.
 
 [Back to README](../README.md)
