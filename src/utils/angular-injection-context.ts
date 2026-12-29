@@ -1,13 +1,13 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { isAngularConstructor, isAngularFieldInitialization } from "./angular-class-initialization";
-import { isFactoryFunction } from "./angular-factory";
-import { isFunctionTypeWithInjectionContext } from "./angular-function-type-with-injection-context";
-import { isCallbackOfFunctionWithInjectionContext } from "./angular-function-with-injection-context";
-import { isInjectionContextAsserted } from "./angular-injection-context-assertion";
-import { isMethodWithInjectionContext } from "./angular-method-with-injection-context";
-import { isRouteFunction } from "./angular-route";
-import { findNearestAncestorOf, isFunction, type FunctionNode } from "./ast-traversal";
-import { isAfterAwait } from "./await-detection";
+import { isAngularConstructor, isAngularFieldInitialization } from "./angular-class-initialization.js";
+import { isFactoryFunction } from "./angular-factory.js";
+import { isFunctionTypeWithInjectionContext } from "./angular-function-type-with-injection-context.js";
+import { isCallbackOfFunctionWithInjectionContext } from "./angular-function-with-injection-context.js";
+import { isInjectionContextAsserted } from "./angular-injection-context-assertion.js";
+import { isMethodWithInjectionContext } from "./angular-method-with-injection-context.js";
+import { isRouteFunction } from "./angular-route.js";
+import { findNearestAncestorOf, isFunction, type FunctionNode } from "./ast-traversal.js";
+import { isAfterAwait } from "./await-detection.js";
 
 type Scope = FunctionNode | TSESTree.PropertyDefinition | TSESTree.AccessorProperty | TSESTree.StaticBlock;
 

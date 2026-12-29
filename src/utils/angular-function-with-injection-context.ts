@@ -1,5 +1,5 @@
-import type { FunctionNode } from "./ast-traversal";
-import { getVariableType } from "./variable-type";
+import type { FunctionNode } from "./ast-traversal.js";
+import { getVariableType } from "./variable-type.js";
 
 // see https://angular.dev/api/core/runInInjectionContext
 const functionWithInjectionContext = "runInInjectionContext";

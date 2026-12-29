@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { isInAngularHttpClientMethodCall, isInAngularHttpClientOptionsVariable, isInAngularHttpRequestConstructor } from "../../utils/angular-http-client";
+import { isInAngularHttpClientMethodCall, isInAngularHttpClientOptionsVariable, isInAngularHttpRequestConstructor } from "../../utils/angular-http-client.js";
 
 export const ruleName = "no-http-reportuploadprogress";
 const messageId = "noHttpReportuploadprogress";

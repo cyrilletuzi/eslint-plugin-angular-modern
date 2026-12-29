@@ -1,5 +1,5 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { isFunction, type FunctionNode } from "./ast-traversal";
+import { isFunction, type FunctionNode } from "./ast-traversal.js";
 
 /**
  * Checks if there is an `await` which ends before a position, in a node and its children.

@@ -1,7 +1,7 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedDecorators } from "../../utils/angular-import";
-import { getDecoratorProperty } from "../../utils/ast-decorator-property";
+import { getImportedDecorators } from "../../utils/angular-import.js";
+import { getDecoratorProperty } from "../../utils/ast-decorator-property.js";
 
 export const ruleName = "no-component-animations";
 const messageId = "noComponentAnimations";

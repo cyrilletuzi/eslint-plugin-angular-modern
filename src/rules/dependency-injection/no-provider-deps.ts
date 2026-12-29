@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getKeyName } from "../../utils/ast-property-key";
+import { getKeyName } from "../../utils/ast-property-key.js";
 
 export const ruleName = "no-provider-deps";
 const messageId = "noProviderDeps";

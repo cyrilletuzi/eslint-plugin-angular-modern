@@ -1,6 +1,6 @@
-import { findAngularClassDecorator } from "./angular-class-decorator";
-import { getKeyName, hasUnknownKey } from "./ast-property-key";
-import type { FunctionNode } from "./ast-traversal";
+import { findAngularClassDecorator } from "./angular-class-decorator.js";
+import { getKeyName, hasUnknownKey } from "./ast-property-key.js";
+import type { FunctionNode } from "./ast-traversal.js";
 
 /* Method name => interface name */
 const routingMethods: ReadonlyMap<string, string> = new Map([

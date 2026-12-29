@@ -1,5 +1,5 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { findNearestAncestorOf } from "./ast-traversal";
+import { findNearestAncestorOf } from "./ast-traversal.js";
 
 export type AngularClassDecorator = "Component" | "Directive" | "Injectable" | "NgModule" | "Pipe" | "Service";
 

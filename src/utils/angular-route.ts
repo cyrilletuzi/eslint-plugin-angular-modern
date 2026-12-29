@@ -1,6 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { findNearestAncestorOf, isFunction, type FunctionNode } from "./ast-traversal";
-import { getVariableType } from "./variable-type";
+import { findNearestAncestorOf, isFunction, type FunctionNode } from "./ast-traversal.js";
+import { getVariableType } from "./variable-type.js";
 
 const routeTypes: ReadonlySet<string> = new Set(["Routes", "Route"]);
 

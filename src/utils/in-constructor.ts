@@ -1,6 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { isInImportedAngularClass, type AngularClassDecoratorImports } from "./angular-class-decorator";
-import { findNearestAncestorOf } from "./ast-traversal";
+import { isInImportedAngularClass, type AngularClassDecoratorImports } from "./angular-class-decorator.js";
+import { findNearestAncestorOf } from "./ast-traversal.js";
 
 /**
  * Checks if a node runs during construction: in the constructor or in a field initializer.

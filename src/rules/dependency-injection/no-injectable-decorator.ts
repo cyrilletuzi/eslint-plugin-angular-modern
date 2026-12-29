@@ -1,8 +1,8 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedDecorators } from "../../utils/angular-import";
-import { getDecoratorOptions } from "../../utils/ast-decorator-property";
-import { mayHaveKeyName } from "../../utils/ast-property-key";
+import { getImportedDecorators } from "../../utils/angular-import.js";
+import { getDecoratorOptions } from "../../utils/ast-decorator-property.js";
+import { mayHaveKeyName } from "../../utils/ast-property-key.js";
 
 export const ruleName = "no-injectable-decorator";
 const messageId = "noInjectableDecorator";

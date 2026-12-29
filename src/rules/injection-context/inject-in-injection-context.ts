@@ -1,7 +1,7 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedFunctionCalls } from "../../utils/angular-import";
-import { isInInjectionContext } from "../../utils/angular-injection-context";
+import { getImportedFunctionCalls } from "../../utils/angular-import.js";
+import { isInInjectionContext } from "../../utils/angular-injection-context.js";
 
 export const ruleName = "inject-in-injection-context";
 const messageId = "injectInInjectionContext";

@@ -1,8 +1,8 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedFunctionCalls } from "../../utils/angular-import";
-import { isInInjectionContext } from "../../utils/angular-injection-context";
-import { isCalledWithProperty } from "../../utils/ast-call-argument";
+import { getImportedFunctionCalls } from "../../utils/angular-import.js";
+import { isInInjectionContext } from "../../utils/angular-injection-context.js";
+import { isCalledWithProperty } from "../../utils/ast-call-argument.js";
 
 export const ruleName = "effect-in-injection-context";
 const messageId = "effectInInjectionContext";

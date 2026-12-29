@@ -1,5 +1,5 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import type { FunctionNode } from "./ast-traversal";
+import type { FunctionNode } from "./ast-traversal.js";
 
 function isAssertCall(statement: TSESTree.Statement): boolean {
   return statement.type === "ExpressionStatement" &&

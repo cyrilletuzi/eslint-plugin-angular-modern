@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { addAngularClassDecoratorImport, angularClassDecoratorImportSelector, isInImportedAngularClass, type AngularClassDecoratorImports } from "../../utils/angular-class-decorator";
+import { addAngularClassDecoratorImport, angularClassDecoratorImportSelector, isInImportedAngularClass, type AngularClassDecoratorImports } from "../../utils/angular-class-decorator.js";
 
 export const ruleName = "no-directive-accessor";
 const messageId = "noDirectiveAccessor";

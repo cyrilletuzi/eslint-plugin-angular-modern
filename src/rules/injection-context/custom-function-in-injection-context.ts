@@ -1,7 +1,7 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { isInInjectionContext } from "../../utils/angular-injection-context";
-import { isCalledWithProperty } from "../../utils/ast-call-argument";
+import { isInInjectionContext } from "../../utils/angular-injection-context.js";
+import { isCalledWithProperty } from "../../utils/ast-call-argument.js";
 
 export const ruleName = "custom-function-in-injection-context";
 

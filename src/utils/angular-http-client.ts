@@ -1,5 +1,5 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getVariableType } from "./variable-type";
+import { getVariableType } from "./variable-type.js";
 
 /**
  * Checks if a node is the child of a HttpClient method call.

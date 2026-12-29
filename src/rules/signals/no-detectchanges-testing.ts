@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { isInAngularClass } from "../../utils/angular-class-decorator";
+import { isInAngularClass } from "../../utils/angular-class-decorator.js";
 
 export const ruleName = "no-detectchanges-testing";
 const messageId = "noDetectchangesTesting";

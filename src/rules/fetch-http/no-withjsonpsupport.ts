@@ -1,6 +1,6 @@
 import type { RuleDefinition } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/utils";
-import { getImportedFunctionCalls } from "../../utils/angular-import";
+import { getImportedFunctionCalls } from "../../utils/angular-import.js";
 
 export const ruleName = "no-withjsonpsupport";
 const messageId = "noWithjsonpsupport";
