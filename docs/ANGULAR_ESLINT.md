@@ -1,6 +1,6 @@
 # Angular ESLint
 
-This lint package does not require `angular-eslint`, it only depends on TypeScript ESLint.
+This lint package does not require `angular-eslint`, it only depends on ESLint.
 
 `angular-eslint` and `eslint-plugin-angular-modern` can be used together in a project, but some rules may be redundant. For better performance and avoid duplicate reports, specific rules can be disabled.
 
